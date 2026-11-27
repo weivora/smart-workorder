@@ -1,0 +1,64 @@
+<view class="view" wx:if="{{ticket}}">
+  <view class="card">
+    <view class="ticket-top">
+      <view class="ticket-title" style="font-size:32rpx">{{ticket.title}}</view>
+      <view class="badge {{ticket.status}}">{{ticket.statusText}}</view>
+    </view>
+    <view class="ticket-meta">
+      <text>{{ticket.ticketNo}}</text>
+      <text>{{ticket.source}}</text>
+      <text class="priority {{ticket.priority}}">{{ticket.priorityText}}</text>
+    </view>
+    <view class="detail-grid" style="margin-top:24rpx">
+      <view><view class="detail-label">业务分类</view><view class="detail-value">{{ticket.category}}</view></view>
+      <view><view class="detail-label">发生位置</view><view class="detail-value">{{ticket.location}}</view></view>
+      <view><view class="detail-label">报修人</view><view class="detail-value">{{ticket.reporterName}}</view></view>
+      <view><view class="detail-label">处理人</view><view class="detail-value">{{ticket.assigneeText}}</view></view>
+      <view><view class="detail-label">提交时间</view><view class="detail-value">{{ticket.createdText}}</view></view>
+      <view><view class="detail-label">SLA 时限</view><view class="detail-value">{{ticket.dueText}}</view></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">问题描述</view>
+    <view class="detail-desc">{{ticket.description}}</view>
+    <view wx:if="{{ticket.attachments}}" class="detail-label" style="margin-top:14rpx">附件：{{ticket.attachments}}</view>
+    <view wx:if="{{ticket.resolveRemark}}" class="detail-desc" style="margin-top:16rpx">处理结果：{{ticket.resolveRemark}}</view>
+  </view>
+
+  <view class="card" wx:if="{{canVerify}}">
+    <view class="section-title" style="margin-top:0">验收确认</view>
+    <view class="action-row">
+      <button class="btn primary" bindtap="verify">验收通过</button>
+      <button class="btn ghost" bindtap="reject">驳回</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{canHandle}}">
+    <view class="section-title" style="margin-top:0">接单处理</view>
+    <button class="btn primary" bindtap="accept">接单并开始</button>
+  </view>
+
+  <view class="card" wx:if="{{ticket.status === 'PROCESSING' && user.id === ticket.assigneeId}}">
+    <view class="section-title" style="margin-top:0">填写处理结果</view>
+    <textarea class="detail-desc" style="width:auto;min-height:120rpx" value="{{resolveRemark}}" bindinput="onResolveInput" placeholder="处理过程、更换配件、测试结果"></textarea>
+    <button class="btn primary" style="margin-top:18rpx" bindtap="resolve">提交完成</button>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">处理时间线</view>
+    <view class="timeline">
+      <view class="tl" wx:for="{{logs}}" wx:key="id">
+        <b>{{item.actionText}} · {{item.operatorName}}</b>
+        <text>{{item.detail}}</text>
+        <span>{{item.timeText}}</span>
+      </view>
+    </view>
+    <view class="action-row">
+      <input class="detail-desc" style="flex:1;min-height:auto" value="{{comment}}" bindinput="onComment" placeholder="补充沟通备注" />
+      <button class="btn primary" style="flex:0 0 140rpx" bindtap="sendComment">发送</button>
+    </view>
+  </view>
+  <view class="footer-note">工单闭环：上报 → 派单 → 处理 → 验收</view>
+</view>
+<view wx:else class="empty">加载中…</view>

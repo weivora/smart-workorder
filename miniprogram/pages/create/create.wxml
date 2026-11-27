@@ -1,0 +1,31 @@
+<view class="view">
+  <view class="card form-card">
+    <view class="card-head"><h3>提交报修</h3><text>带 * 为必填</text></view>
+    <label>工单标题 *
+      <input data-field="title" value="{{form.title}}" bindinput="onInput" placeholder="例如：A座301空调不制冷" />
+    </label>
+    <view class="form-row">
+      <label>业务分类
+        <picker range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategory">
+          <view class="picker-box"><text>{{categories[categoryIndex]}}</text><text>⌄</text></view>
+        </picker>
+      </label>
+      <label>优先级
+        <picker range="{{priorities}}" range-key="label" value="{{priorityIndex}}" bindchange="onPriority">
+          <view class="picker-box"><text>{{priorities[priorityIndex].label}}</text><text>⌄</text></view>
+        </picker>
+      </label>
+    </view>
+    <label>发生位置 *
+      <input data-field="location" value="{{form.location}}" bindinput="onInput" placeholder="例如：A座3楼301" />
+    </label>
+    <label>问题描述 *
+      <textarea data-field="description" value="{{form.description}}" bindinput="onInput" rows="5" placeholder="请描述故障现象、影响范围、已尝试的处理方式"></textarea>
+    </label>
+    <label>附件说明
+      <input data-field="attachments" value="{{form.attachments}}" bindinput="onInput" placeholder="演示版可用文字说明，如：现场照片 2 张" />
+    </label>
+    <button class="btn primary" loading="{{submitting}}" bindtap="submit">提交工单</button>
+  </view>
+  <view class="footer-note">提交后将进入待受理状态，可在工单页跟踪进度</view>
+</view>

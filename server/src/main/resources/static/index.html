@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智维工单 · 数字化运维管理平台</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="login" class="login-screen">
+  <div class="login-bg"></div>
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="brand-mark">智</div>
+      <div>
+        <h1>智维工单</h1>
+        <p>Digital Work Order Platform</p>
+      </div>
+    </div>
+    <div class="login-copy">
+      <span class="eyebrow">数字化开发 · 作品演示</span>
+      <h2>让每一次报修<br>都有回应、有闭环。</h2>
+      <p>小程序现场上报，后台智能派单，SLA 全程追踪。</p>
+      <div class="login-flow">
+        <span>上报</span><i></i><span>派单</span><i></i><span>处理</span><i></i><span>验收</span>
+      </div>
+    </div>
+    <form id="loginForm" class="login-form">
+      <h3>登录管理后台</h3>
+      <label>账号<input id="username" value="admin" autocomplete="username"></label>
+      <label>密码<input id="password" type="password" value="123456" autocomplete="current-password"></label>
+      <button class="btn primary block" type="submit">进入工作台</button>
+      <p id="loginError" class="form-error"></p>
+      <div class="demo-accounts">
+        <span>演示账号</span>
+        <button type="button" data-user="admin">管理员</button>
+        <button type="button" data-user="dispatcher">调度员</button>
+        <button type="button" data-user="worker1">维修工</button>
+        <button type="button" data-user="user">报修人</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="side-logo">
+      <div class="brand-mark small">智</div>
+      <div><strong>智维工单</strong><span>Work Order</span></div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9zm10 7h6v-9h-6v9zM4 20h6v-5H4v5zm10-11h6V4h-6v5z"/></svg>
+        工作台
+      </button>
+      <button class="nav-item" data-view="tickets">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v4a2 2 0 0 0 0 4v6H4v-6a2 2 0 0 0 0-4V5zm4 3v8m4-8v8m4-8v8"/></svg>
+        工单中心
+      </button>
+      <button class="nav-item" data-view="analytics">
+        <svg viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-7"/></svg>
+        数据中心
+      </button>
+    </nav>
+    <div class="side-block">
+      <span class="side-label">今日值守</span>
+      <div class="duty-card">
+        <div class="avatar" style="background:#0891b2">周</div>
+        <div><strong>周敏</strong><span>调度员 · 后勤保障部</span></div>
+      </div>
+    </div>
+    <div class="side-foot">
+      <div class="user-chip">
+        <div id="sideAvatar" class="avatar">管</div>
+        <div><strong id="sideName">系统管理员</strong><span id="sideRole">管理员</span></div>
+      </div>
+      <button id="logoutBtn" class="icon-btn" title="退出登录">↩</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="crumb">运营中心 / <span id="crumb">工作台</span></p>
+        <h2 id="pageTitle">工作台</h2>
+      </div>
+      <div class="top-actions">
+        <div class="search"><span>⌕</span><input id="globalSearch" placeholder="搜索工单号、标题、位置"></div>
+        <button id="refreshBtn" class="btn ghost">刷新</button>
+        <button id="newTicketBtn" class="btn primary">＋ 新建工单</button>
+        <div class="top-user"><div id="topAvatar" class="avatar small">管</div><span id="topName">管理员</span></div>
+      </div>
+    </header>
+
+    <section id="view-dashboard" class="view active">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">TODAY · <span id="todayText"></span></span>
+          <h3>早上好，<span id="helloName">管理员</span></h3>
+          <p>今天有 <b id="heroPending">0</b> 个工单等待处理，<b id="heroOverdue">0</b> 个已超时。</p>
+        </div>
+        <div class="hero-ring"><span id="heroRate">0%</span><small>闭环率</small></div>
+      </div>
+      <div id="kpiGrid" class="kpi-grid"></div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head"><div><h4>近 7 日工单趋势</h4><p>新增与完成工单对比</p></div><span class="legend"><i class="dot blue"></i>新增 <i class="dot green"></i>完成</span></div>
+          <canvas id="trendChart" height="240"></canvas>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h4>工单状态分布</h4><p>当前工单池结构</p></div></div>
+          <div class="donut-wrap"><div id="statusDonut" class="donut"><div><b id="donutTotal">0</b><span>总工单</span></div></div><div id="statusLegend" class="legend-list"></div></div>
+        </div>
+      </div>
+      <div class="grid-2 lower">
+        <div class="panel">
+          <div class="panel-head"><div><h4>最新工单</h4><p>最近提交与处理的工单</p></div><button class="link-btn" data-jump="tickets">查看全部 →</button></div>
+          <div id="recentTable" class="table compact"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h4>分类占比</h4><p>按业务类型统计</p></div></div>
+          <div id="categoryBars" class="category-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-tickets" class="view">
+      <div class="toolbar">
+        <div id="statusTabs" class="tabs"></div>
+        <div class="toolbar-right">
+          <select id="priorityFilter" class="select"><option value="">全部优先级</option></select>
+          <button id="myScopeBtn" class="btn ghost">只看我的</button>
+        </div>
+      </div>
+      <div class="panel table-panel">
+        <div class="panel-head"><div><h4>工单列表</h4><p id="ticketCount">共 0 条</p></div><div class="search small-search"><span>⌕</span><input id="ticketSearch" placeholder="搜索工单"></div></div>
+        <div id="ticketTable" class="table"></div>
+      </div>
+    </section>
+
+    <section id="view-analytics" class="view">
+      <div id="analyticsKpi" class="kpi-grid"></div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head"><div><h4>工单趋势与闭环</h4><p>近 7 日新增、完成情况</p></div></div>
+          <canvas id="analyticsChart" height="280"></canvas>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h4>分类工作量</h4><p>累计工单数量</p></div></div>
+          <div id="analyticsCategories" class="category-bars large"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h4>运营洞察</h4><p>基于当前演示数据的自动摘要</p></div></div>
+        <div id="insights" class="insights"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="drawerMask" class="mask hidden"></div>
+<aside id="drawer" class="drawer">
+  <div class="drawer-head">
+    <div><span id="drawerNo" class="ticket-no"></span><h3 id="drawerTitle"></h3></div>
+    <button id="drawerClose" class="icon-btn">×</button>
+  </div>
+  <div id="drawerBody" class="drawer-body"></div>
+</aside>
+
+<div id="modalMask" class="mask hidden"></div>
+<div id="modal" class="modal hidden">
+  <div class="modal-head"><h3 id="modalTitle">新建工单</h3><button id="modalClose" class="icon-btn">×</button></div>
+  <form id="ticketForm" class="modal-body">
+    <label>工单标题<input id="fTitle" required placeholder="例如：A座301空调不制冷"></label>
+    <div class="form-row">
+      <label>业务分类<select id="fCategory" required></select></label>
+      <label>优先级<select id="fPriority" required></select></label>
+    </div>
+    <label>发生位置<input id="fLocation" required placeholder="例如：A座3楼301"></label>
+    <label>问题描述<textarea id="fDescription" rows="4" required placeholder="请描述故障现象、影响范围、已尝试的处理方式"></textarea></label>
+    <label>附件说明<input id="fAttachments" placeholder="例如：现场照片 2 张（演示版用文字说明）"></label>
+    <div class="modal-foot"><button type="button" id="modalCancel" class="btn ghost">取消</button><button class="btn primary" type="submit">提交工单</button></div>
+  </form>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "desc": "智维工单演示小程序 sitemap",
+  "rules": [
+    { "action": "allow", "page": "*" }
+  ]
+}

@@ -1,0 +1,42 @@
+<view class="view">
+  <view class="hero">
+    <view class="eyebrow">SMART WORK ORDER</view>
+    <h2>你好，{{user.name || '同事'}}</h2>
+    <p>今天也把每一个问题，变成有回应的闭环。</p>
+    <view class="hero-stats">
+      <view class="hero-stat"><b>{{stats.total}}</b><span>工单总量</span></view>
+      <view class="hero-stat"><b>{{stats.pending + stats.assigned}}</b><span>待处理</span></view>
+      <view class="hero-stat"><b>{{stats.completionRate}}%</b><span>闭环率</span></view>
+    </view>
+  </view>
+
+  <view class="quick-grid">
+    <view class="quick-item" bindtap="goCreate">
+      <view class="q-icon">＋</view>
+      <b>提交报修</b>
+      <span>拍照描述，快速上报</span>
+    </view>
+    <view class="quick-item green" bindtap="goTickets">
+      <view class="q-icon">▤</view>
+      <b>我的工单</b>
+      <span>查看进度与验收</span>
+    </view>
+  </view>
+
+  <view class="card" style="margin-top:22rpx">
+    <view class="card-head"><h3>最近工单</h3><text bindtap="goTickets">全部 →</text></view>
+    <view wx:if="{{tickets.length === 0}}" class="empty">暂无工单</view>
+    <view class="ticket-item" wx:for="{{tickets}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+      <view class="ticket-top">
+        <view class="ticket-title">{{item.title}}</view>
+        <view class="badge {{item.status}}">{{item.statusText}}</view>
+      </view>
+      <view class="ticket-meta">
+        <text>{{item.ticketNo}}</text>
+        <text>{{item.location}}</text>
+        <text class="priority {{item.priority}}">{{item.priorityText}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="footer-note">智维工单 · 数字化运维演示项目</view>
+</view>

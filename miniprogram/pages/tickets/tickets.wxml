@@ -1,0 +1,27 @@
+<view class="view">
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="value" class="tab {{active === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="changeTab">{{item.label}}</view>
+  </view>
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:elif="{{tickets.length === 0}}" class="empty">暂无工单</view>
+  <view wx:else>
+    <view class="card" style="padding:8rpx 26rpx" wx:for="{{tickets}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+      <view class="ticket-item">
+        <view class="ticket-top">
+          <view class="ticket-title">{{item.title}}</view>
+          <view class="badge {{item.status}}">{{item.statusText}}</view>
+        </view>
+        <view class="ticket-meta">
+          <text>{{item.ticketNo}}</text>
+          <text>{{item.category}}</text>
+          <text>{{item.location}}</text>
+          <text class="priority {{item.priority}}">{{item.priorityText}}</text>
+        </view>
+        <view class="ticket-meta">
+          <text>处理人：{{item.assigneeText}}</text>
+          <text>{{item.createdText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
