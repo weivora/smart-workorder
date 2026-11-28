@@ -30,7 +30,7 @@
   },
   "compileType": "miniprogram",
   "libVersion": "3.7.0",
-  "appid": "wxdc46636348d21a78",
+  "appid": "yourappid",
   "projectname": "smart-workorder-miniprogram",
   "miniprogramRoot": "./",
   "simulatorPluginLibVersion": {},
