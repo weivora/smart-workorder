@@ -1,4 +1,4 @@
-# 智维工单 · 数字化运维管理平台
+<img width="2860" height="1400" alt="微信图片_20261128213553_363_78" src="https://github.com/user-attachments/assets/62d414cf-d030-47a6-b557-06075a54f592" /># 智维工单 · 数字化运维管理平台
 
 一个用于**数字化开发岗作品集**的可运行 MVP：微信小程序现场报修 + Spring Boot 工单管理后台 + 运营数据看板。
 
@@ -150,12 +150,12 @@ CREATE DATABASE workorder DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_
 
 | 页面 | 截图 |
 |---|---|
-| 登录 | ![](docs/screenshots/01-login.png) |
-| 工作台 | ![](docs/screenshots/02-dashboard.png) |
-| 工单中心 | ![](docs/screenshots/03-tickets.png) |
-| 工单详情 | ![](docs/screenshots/04-ticket-detail.png) |
-| 数据中心 | ![](docs/screenshots/05-analytics.png) |
-| 新建工单 | ![](docs/screenshots/06-create-ticket.png) |
+| 登录 |<img width="2860" height="1400" alt="微信图片_20261128213553_363_78" src="https://github.com/user-attachments/assets/efd85af8-e886-4249-8d3f-43d98d0950ba" />|
+| 工作台 |<img width="2828" height="1412" alt="微信图片_20261128213606_364_78" src="https://github.com/user-attachments/assets/85d234cf-762e-4481-bb78-b0a86d13a5b9" />|
+| 工单中心 |<img width="2868" height="1428" alt="微信图片_20261128213640_365_78" src="https://github.com/user-attachments/assets/d40e7c3f-d93f-4878-ba85-15af9e0ff093" />|
+| 工单详情 |<img width="2852" height="1408" alt="微信图片_20261128213655_366_78" src="https://github.com/user-attachments/assets/bb1486fa-3121-48ad-bf7e-ab6073d63280" />|
+| 数据中心 | <img width="2880" height="1424" alt="微信图片_20261128213813_369_78" src="https://github.com/user-attachments/assets/055afd66-d635-4581-90aa-9ac5a24b8610" />|
+| 新建工单 |<img width="2854" height="1374" alt="微信图片_20261128213825_370_78" src="https://github.com/user-attachments/assets/5d56aeab-fd8b-4ffa-abbb-860d135f7f02" />|
 
 ## 9. 说明
 
